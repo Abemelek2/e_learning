@@ -1,0 +1,58 @@
+{
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "http",
+        "url": "https://mcp.context7.com/mcp",
+        "headers": {
+          "CONTEXT7_API_KEY": "ctx7sk-a521bf1b-a77e-4f3d-8aa0-12ef4e4c6249"
+        }
+      }
+    }
+  },
+  "project": {
+    "name": "e_learning_platform",
+    "type": "next.js",
+    "contexts": [
+      {
+        "name": "core",
+        "path": "/",
+        "description": "Core application context",
+        "features": ["authentication", "authorization", "database"]
+      },
+      {
+        "name": "admin",
+        "path": "/app/(admin)",
+        "description": "Admin dashboard and management",
+        "features": ["user-management", "analytics"]
+      },
+      {
+        "name": "teacher",
+        "path": "/app/(teacher)",
+        "description": "Teacher course management",
+        "features": ["course-creation", "student-tracking"]
+      },
+      {
+        "name": "student",
+        "path": "/app/(student)",
+        "description": "Student learning interface",
+        "features": ["course-viewing", "progress-tracking"]
+      }
+    ],
+    "dependencies": {
+      "required": [
+        "next-auth",
+        "@prisma/client",
+        "@trpc/server",
+        "@trpc/client",
+        "@trpc/react-query",
+        "zod",
+        "@tanstack/react-query",
+        "@aws-sdk/client-s3",
+        "@mux/mux-node",
+        "bcryptjs"
+      ]
+    }
+  }
+}
+}
